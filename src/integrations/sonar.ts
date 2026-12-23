@@ -144,6 +144,14 @@ export function normalizeSonarIssue(
  * SonarQube integration adapter supporting Mode A (clearly labelled mock dataset + local check)
  * and Mode B (real SonarQube / SonarCloud Web API).
  */
+function trimTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value.charCodeAt(end - 1) === 47) {
+    end -= 1;
+  }
+  return end === value.length ? value : value.slice(0, end);
+}
+
 export class SonarIntegration {
   readonly config: SonarConfig;
 
@@ -172,7 +180,7 @@ export class SonarIntegration {
       );
     }
 
-    const host = this.config.hostUrl!.replace(/\/+$/, "");
+    const host = trimTrailingSlashes(this.config.hostUrl!);
     const url = new URL(`${host}/api/issues/search`);
     url.searchParams.set("componentKeys", this.config.projectKey!);
     url.searchParams.set("resolved", "false");
@@ -266,7 +274,7 @@ export class SonarIntegration {
       }
     }
 
-    const host = this.config.hostUrl!.replace(/\/+$/, "");
+    const host = trimTrailingSlashes(this.config.hostUrl!);
     const url = new URL(`${host}/api/issues/search`);
     url.searchParams.set("issues", issue.sonarKey);
 

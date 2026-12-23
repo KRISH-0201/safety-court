@@ -18,10 +18,8 @@ import {
   resolveTirionTimeoutMs,
   runCommandWithTimeout
 } from "../dist/integrations/tirion.js";
-import {
-  assertLocalOllamaUrl,
-  scoreIssueDeterministically
-} from "../dist/agents/judge.js";
+import { JudgeAgent, assertLocalOllamaUrl, scoreIssueDeterministically } from "../dist/agents/judge.js";
+import { extractTirionPatchPayload, validateTirionPatch } from "../dist/integrations/structured-patch.js";
 import { ScoutAgent } from "../dist/agents/scout.js";
 import { ReporterAgent } from "../dist/agents/reporter.js";
 import { VerifierAgent } from "../dist/agents/verifier.js";
@@ -31,7 +29,8 @@ import { SafetyCourtLogger, redactSecrets } from "../dist/utils/logger.js";
 import {
   ensureDryRunSampleRepo,
   getWorktreeDiff,
-  runGit
+  runGit,
+  sanitizeBranchSegment
 } from "../dist/utils/git-worktree.js";
 import { resolvePipelineConfig, SafetyCourtPipeline } from "../dist/workflow/pipeline.js";
 import type { NormalizedIssue, VerificationResult } from "../dist/types.js";
@@ -718,6 +717,64 @@ test("15. Tirion result-json parser redacts secrets and exit 0 with 0 tool calls
     assert.deepEqual(zeroToolsResult.changedFiles, []);
     assert.ok(zeroToolsResult.error?.includes("0 tool calls"));
     assert.ok(zeroToolsResult.error?.includes("no Git diff"));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("16. S8786 linear-time parsers preserve JSON extraction, fenced diff parsing, and branch sanitization", async () => {
+  // 1. JudgeAgent bounded JSON scanner handles nested braces, strings with '}', and escaped quotes
+  const judge = new JudgeAgent({
+    checkpoint: {} as never,
+    logger: new SafetyCourtLogger({ runId: "s8786-test", silentConsole: true })
+  }) as unknown as {
+    tryParseJudgeJson: (s: string) => { decision: string; riskScore: number; explanation: string } | undefined;
+  };
+  const tricky =
+    'Here is my decision:\n{"decision":"accept","riskScore":12,"explanation":"Safe fix for } and \\"quoted\\" brace {x}"}\nDone.';
+  const parsedJudge = judge.tryParseJudgeJson(tricky);
+  assert.deepEqual(parsedJudge, {
+    decision: "accept",
+    riskScore: 12,
+    explanation: 'Safe fix for } and "quoted" brace {x}'
+  });
+
+  // 1b. Oversized input containing valid JSON at its beginning must be rejected
+  const oversized =
+    '{"decision":"accept","riskScore":10,"explanation":"ok"}' + " ".repeat(40_000);
+  assert.equal(judge.tryParseJudgeJson(oversized), undefined);
+
+  // 1c. Exported sanitizeBranchSegment behavior
+  assert.equal(sanitizeBranchSegment("---MOCK-SQ-101!!---"), "mock-sq-101");
+  assert.equal(sanitizeBranchSegment("---"), "issue");
+
+  // 2. Fenced unified diff extraction & validation
+  const fencedDiff = [
+    "```diff",
+    "--- a/src/math-utils.mjs",
+    "+++ b/src/math-utils.mjs",
+    "@@ -1,3 +1,3 @@",
+    " export function sumPositive(nums) {",
+    "-  var total = 0;",
+    "+  let total = 0;",
+    "   for (const n of nums) {",
+    "```"
+  ].join("\n");
+  const extracted = extractTirionPatchPayload(fencedDiff);
+  assert.ok(extracted);
+  assert.equal(extracted.kind, "unified-diff");
+  assert.equal(extracted.filePath, "src/math-utils.mjs");
+
+  const dir = makeTempDir("sc-s8786-");
+  try {
+    const repo = await ensureDryRunSampleRepo(path.join(dir, "repo"), true);
+    const validated = validateTirionPatch({
+      patch: extracted,
+      worktreePath: repo.repoPath,
+      expectedFilePath: "src/math-utils.mjs"
+    });
+    assert.equal(validated.valid, true);
+    assert.ok(validated.unifiedDiff?.includes("+  let total = 0;"));
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

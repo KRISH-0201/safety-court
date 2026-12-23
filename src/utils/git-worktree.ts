@@ -72,8 +72,17 @@ export async function getCurrentBranch(repoPath: string): Promise<string> {
   return res.stdout.trim();
 }
 
+function trimHyphens(value: string): string {
+  let start = 0;
+  let end = value.length;
+  while (start < end && value[start] === "-") start += 1;
+  while (end > start && value[end - 1] === "-") end -= 1;
+  return value.slice(start, end);
+}
+
 export function sanitizeBranchSegment(value: string): string {
-  return value.toLowerCase().replace(/[^a-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48) || "issue";
+  const normalized = value.toLowerCase().replace(/[^a-z0-9._-]+/g, "-");
+  return trimHyphens(normalized).slice(0, 48) || "issue";
 }
 
 /**

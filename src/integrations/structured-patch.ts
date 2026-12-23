@@ -64,11 +64,44 @@ export function validatePatchFilePath(candidatePath: string, expectedFilePath: s
  */
 function stripCodeFences(text: string): string {
   const trimmed = text.trim();
-  const fenceMatch = /^```[a-zA-Z0-9_-]*\r?\n([\s\S]*?)\r?\n```$/m.exec(trimmed);
-  if (fenceMatch) {
-    return fenceMatch[1].trim();
+  if (!trimmed.startsWith("```")) {
+    return trimmed;
   }
-  return trimmed;
+  const firstNewline = trimmed.indexOf("\n");
+  if (firstNewline === -1) {
+    return trimmed;
+  }
+  const closingIndex = trimmed.lastIndexOf("\n```");
+  if (closingIndex <= firstNewline) {
+    return trimmed;
+  }
+  const afterClosing = trimmed.slice(closingIndex + 4).trim();
+  if (afterClosing.length > 0) {
+    return trimmed;
+  }
+  return trimmed.slice(firstNewline + 1, closingIndex).trim();
+}
+
+function extractUnifiedDiffHeaders(diffText: string): {
+  minusHeaders: string[];
+  plusHeaders: string[];
+} {
+  const minusHeaders: string[] = [];
+  const plusHeaders: string[] = [];
+  for (const line of diffText.split(/\r?\n/)) {
+    if (line.startsWith("---")) {
+      const rest = line.slice(3).trim();
+      if (rest.length > 0 && (line.length === 3 || line[3] === " " || line[3] === "\t")) {
+        minusHeaders.push(rest);
+      }
+    } else if (line.startsWith("+++")) {
+      const rest = line.slice(3).trim();
+      if (rest.length > 0 && (line.length === 3 || line[3] === " " || line[3] === "\t")) {
+        plusHeaders.push(rest);
+      }
+    }
+  }
+  return { minusHeaders, plusHeaders };
 }
 
 /**
@@ -105,8 +138,9 @@ export function extractTirionPatchPayload(finalText: string): ExtractedTirionPat
 
   // 2. Try unified Git diff (`--- a/...` / `+++ b/...`)
   if (/^---\s+/m.test(cleaned) && /^\+\+\+\s+/m.test(cleaned) && /^@@\s+-\d+/m.test(cleaned)) {
-    const plusLines = [...cleaned.matchAll(/^\+\+\+\s+(?:b\/)?(.+)$/gm)].map((m) => m[1].trim());
-    const minusLines = [...cleaned.matchAll(/^---\s+(?:a\/)?(.+)$/gm)].map((m) => m[1].trim());
+    const { minusHeaders, plusHeaders } = extractUnifiedDiffHeaders(cleaned);
+    const plusLines = plusHeaders.map((h) => (h.startsWith("b/") ? h.slice(2) : h));
+    const minusLines = minusHeaders.map((h) => (h.startsWith("a/") ? h.slice(2) : h));
 
     if (plusLines.length !== 1 || minusLines.length !== 1) {
       return {
@@ -245,7 +279,8 @@ export function validateTirionPatch(params: {
   }
 
   if (params.patch.kind === "unified-diff") {
-    const fileHeaders = [...params.patch.diffText.matchAll(/^(?:---|\+\+\+)\s+(.+)$/gm)].map((m) => m[1].trim());
+    const { minusHeaders, plusHeaders } = extractUnifiedDiffHeaders(params.patch.diffText);
+    const fileHeaders = [...minusHeaders, ...plusHeaders];
     if (fileHeaders.length !== 2) {
       return { valid: false, error: "Patch rejected: unified diff must target exactly one file." };
     }

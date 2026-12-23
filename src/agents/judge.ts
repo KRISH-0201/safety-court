@@ -284,13 +284,49 @@ export class JudgeAgent {
     }
   }
 
+  private extractFirstJsonObject(text: string, maxScanChars = 32_768): string | undefined {
+    if (text.length > maxScanChars) return undefined;
+    const start = text.indexOf("{");
+    if (start === -1) return undefined;
+
+    let depth = 0;
+    let inString = false;
+    let escaped = false;
+
+    for (let i = start; i < text.length; i += 1) {
+      const ch = text[i];
+      if (inString) {
+        if (escaped) {
+          escaped = false;
+        } else if (ch === "\\") {
+          escaped = true;
+        } else if (ch === '"') {
+          inString = false;
+        }
+        continue;
+      }
+
+      if (ch === '"') {
+        inString = true;
+      } else if (ch === "{") {
+        depth += 1;
+      } else if (ch === "}") {
+        depth -= 1;
+        if (depth === 0) {
+          return text.slice(start, i + 1);
+        }
+      }
+    }
+    return undefined;
+  }
+
   private tryParseJudgeJson(
     content: string
   ): { readonly decision: "accept" | "skip"; readonly riskScore: number; readonly explanation: string } | undefined {
-    const match = content.match(/\{[\s\S]*\}/);
-    if (!match) return undefined;
+    const jsonSlice = this.extractFirstJsonObject(content);
+    if (!jsonSlice) return undefined;
     try {
-      const obj = JSON.parse(match[0]) as Record<string, unknown>;
+      const obj = JSON.parse(jsonSlice) as Record<string, unknown>;
       const decision = obj.decision === "skip" ? "skip" : obj.decision === "accept" ? "accept" : undefined;
       const riskScore = typeof obj.riskScore === "number" && Number.isFinite(obj.riskScore) ? obj.riskScore : undefined;
       const explanation = typeof obj.explanation === "string" && obj.explanation.trim().length > 0 ? obj.explanation.trim() : undefined;
