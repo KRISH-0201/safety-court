@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 
 export interface StructuredJsonPatch {
@@ -310,10 +310,97 @@ export function validateTirionPatch(params: {
   return { valid: true, unifiedDiff: built.unifiedDiff };
 }
 
+function getTrustedSystemDirectories(): readonly string[] {
+  if (process.platform === "win32") {
+    const sysRoot = process.env.SystemRoot && /^[A-Za-z]:\\Windows$/i.test(process.env.SystemRoot.trim())
+      ? path.win32.normalize(process.env.SystemRoot.trim())
+      : "C:\\Windows";
+    const candidates = [
+      path.win32.join(sysRoot, "System32"),
+      sysRoot
+    ];
+    for (const pf of [process.env.ProgramFiles, process.env["ProgramFiles(x86)"]]) {
+      if (pf && /^[A-Za-z]:\\Program Files( \(x86\))?$/i.test(pf.trim())) {
+        const normPf = path.win32.normalize(pf.trim());
+        candidates.push(
+          path.win32.join(normPf, "Git", "cmd"),
+          path.win32.join(normPf, "Git", "bin"),
+          path.win32.join(normPf, "Git", "mingw64", "bin")
+        );
+      }
+    }
+    return candidates.map((d) => d.toLowerCase());
+  }
+
+  return ["/usr/bin", "/bin", "/usr/local/bin", "/opt/homebrew/bin"];
+}
+
+export function isSafePathEntry(dirPath: string): boolean {
+  const trimmed = dirPath.trim();
+  if (!trimmed || trimmed === "." || !path.isAbsolute(trimmed)) {
+    return false;
+  }
+  const normalized = path.resolve(trimmed);
+  const comparable = process.platform === "win32" ? normalized.toLowerCase() : normalized;
+  return getTrustedSystemDirectories().includes(comparable);
+}
+
+export function buildSafeSystemPath(rawPath = process.env.PATH ?? ""): string {
+  const trusted = getTrustedSystemDirectories();
+  const fromEnv = rawPath
+    .split(path.delimiter)
+    .map((entry) => entry.trim())
+    .filter((entry) => isSafePathEntry(entry));
+
+  if (fromEnv.length > 0) {
+    return fromEnv.join(path.delimiter);
+  }
+  return trusted.filter((dir) => existsSync(dir)).join(path.delimiter);
+}
+
+export function resolveGitExecutable(
+  rawPath = process.env.PATH ?? "",
+  explicitExecutable = process.env.SAFETY_COURT_GIT_EXECUTABLE
+): string {
+  const exeName = process.platform === "win32" ? "git.exe" : "git";
+
+  if (explicitExecutable && explicitExecutable.trim().length > 0) {
+    const trimmed = explicitExecutable.trim();
+    if (!path.isAbsolute(trimmed)) {
+      throw new Error(`SAFETY_COURT_GIT_EXECUTABLE must be an absolute path: ${trimmed}`);
+    }
+    const base = path.basename(trimmed);
+    const validName = process.platform === "win32" ? base.toLowerCase() === exeName : base === exeName;
+    if (!validName) {
+      throw new Error(`SAFETY_COURT_GIT_EXECUTABLE must point to ${exeName}: ${trimmed}`);
+    }
+    if (!existsSync(trimmed) || !statSync(trimmed).isFile()) {
+      throw new Error(`SAFETY_COURT_GIT_EXECUTABLE does not exist or is not a regular file: ${trimmed}`);
+    }
+    return path.resolve(trimmed);
+  }
+
+  const safeDirs = buildSafeSystemPath(rawPath)
+    .split(path.delimiter)
+    .filter(Boolean);
+
+  for (const dir of safeDirs) {
+    const candidate = path.join(dir, exeName);
+    if (existsSync(candidate) && statSync(candidate).isFile()) {
+      return candidate;
+    }
+  }
+
+  throw new Error("Unable to locate a trusted absolute git executable in safe system PATH directories.");
+}
+
 function runGitApply(worktreePath: string, args: readonly string[], patchText: string): Promise<{ code: number; stderr: string }> {
+  const gitExecutable = resolveGitExecutable();
+  const safePath = buildSafeSystemPath();
   return new Promise((resolve) => {
-    const child = spawn("git", [...args], {
+    const child = spawn(gitExecutable, [...args], {
       cwd: worktreePath,
+      env: { ...process.env, PATH: safePath },
       shell: false,
       windowsHide: true,
       stdio: ["pipe", "pipe", "pipe"]

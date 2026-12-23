@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { FixAttemptResult, NormalizedIssue } from "../types.js";
 import { getWorktreeDiff } from "../utils/git-worktree.js";
@@ -175,6 +175,24 @@ export interface SpawnedCommandOutput {
   readonly spawnError?: string;
 }
 
+export function resolveWindowsTaskkillPath(systemRoot = process.env.SystemRoot): string {
+  if (!systemRoot || !systemRoot.trim()) {
+    throw new Error("SystemRoot is not set; cannot resolve taskkill.exe safely.");
+  }
+  const trimmed = systemRoot.trim();
+  if (!path.win32.isAbsolute(trimmed) || trimmed.split(/[\\/]/).includes("..")) {
+    throw new Error(`Unsafe SystemRoot path: ${trimmed}`);
+  }
+  if (!/^[A-Za-z]:\\Windows$/i.test(trimmed)) {
+    throw new Error(`SystemRoot is not a valid Windows system directory: ${trimmed}`);
+  }
+  const taskkillPath = path.win32.join(trimmed, "System32", "taskkill.exe");
+  if (process.platform === "win32" && (!existsSync(taskkillPath) || !statSync(taskkillPath).isFile())) {
+    throw new Error(`Trusted taskkill.exe not found at ${taskkillPath}`);
+  }
+  return taskkillPath;
+}
+
 /**
  * Invokes an external CLI safely via `spawn` with `shell: false` (no shell interpolation)
  * and enforces a wall-clock timeout with forced process termination on hang.
@@ -255,7 +273,13 @@ export function runCommandWithTimeout(params: {
       setTimeout(() => {
         if (!settled && child.pid) {
           if (process.platform === "win32") {
-            spawn("taskkill", ["/T", "/F", "/PID", String(child.pid)], {
+            const taskkillPath = resolveWindowsTaskkillPath();
+            const system32Dir = path.win32.dirname(taskkillPath);
+            spawn(taskkillPath, ["/T", "/F", "/PID", String(child.pid)], {
+              env: {
+                SystemRoot: process.env.SystemRoot ?? "C:\\Windows",
+                PATH: system32Dir
+              },
               shell: false,
               windowsHide: true,
               stdio: "ignore"

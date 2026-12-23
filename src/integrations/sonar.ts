@@ -95,11 +95,36 @@ export function extractFilePathFromComponent(component: string): string {
 }
 
 export function parseEffortMinutes(effort?: string): number | undefined {
-  if (!effort) return undefined;
-  const match = effort.match(/(\d+)\s*min/i);
-  if (match) return Number(match[1]);
-  const hourMatch = effort.match(/(\d+)\s*h/i);
-  if (hourMatch) return Number(hourMatch[1]) * 60;
+  if (!effort || effort.length > 64) return undefined;
+
+  let i = 0;
+  while (i < effort.length && (effort[i] < "0" || effort[i] > "9")) {
+    i += 1;
+  }
+  if (i >= effort.length) return undefined;
+
+  const numStart = i;
+  while (i < effort.length && effort[i] >= "0" && effort[i] <= "9") {
+    i += 1;
+  }
+  const value = Number(effort.slice(numStart, i));
+  if (!Number.isFinite(value)) return undefined;
+
+  while (
+    i < effort.length &&
+    (effort[i] === " " ||
+      effort[i] === "\t" ||
+      effort[i] === "\n" ||
+      effort[i] === "\r" ||
+      effort[i] === "\f" ||
+      effort[i] === "\v")
+  ) {
+    i += 1;
+  }
+
+  const unit = effort.slice(i).toLowerCase();
+  if (unit.startsWith("min")) return value;
+  if (unit.startsWith("h")) return value * 60;
   return undefined;
 }
 

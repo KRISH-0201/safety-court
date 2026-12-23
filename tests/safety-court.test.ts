@@ -8,7 +8,8 @@ import {
   MOCK_SONAR_ISSUES,
   SonarIntegration,
   buildStableIssueId,
-  normalizeSonarIssue
+  normalizeSonarIssue,
+  parseEffortMinutes
 } from "../dist/integrations/sonar.js";
 import { GitHubIntegration } from "../dist/integrations/github.js";
 import {
@@ -16,10 +17,17 @@ import {
   invokeTirionFixer,
   parseTirionResultJson,
   resolveTirionTimeoutMs,
+  resolveWindowsTaskkillPath,
   runCommandWithTimeout
 } from "../dist/integrations/tirion.js";
 import { JudgeAgent, assertLocalOllamaUrl, scoreIssueDeterministically } from "../dist/agents/judge.js";
-import { extractTirionPatchPayload, validateTirionPatch } from "../dist/integrations/structured-patch.js";
+import {
+  buildSafeSystemPath,
+  extractTirionPatchPayload,
+  isSafePathEntry,
+  resolveGitExecutable,
+  validateTirionPatch
+} from "../dist/integrations/structured-patch.js";
 import { ScoutAgent } from "../dist/agents/scout.js";
 import { ReporterAgent } from "../dist/agents/reporter.js";
 import { VerifierAgent } from "../dist/agents/verifier.js";
@@ -777,5 +785,88 @@ test("16. S8786 linear-time parsers preserve JSON extraction, fenced diff parsin
     assert.ok(validated.unifiedDiff?.includes("+  let total = 0;"));
   } finally {
     rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("17. Effort parser, safe PATH filtering, Git executable resolution, and taskkill path validation", () => {
+  // 1. Valid, invalid, whitespace (tabs/newlines/spaces), and oversized effort strings
+  assert.equal(parseEffortMinutes("15min"), 15);
+  assert.equal(parseEffortMinutes("15 min"), 15);
+  assert.equal(parseEffortMinutes("15\tmin"), 15);
+  assert.equal(parseEffortMinutes("15\nmin"), 15);
+  assert.equal(parseEffortMinutes("2\r\nh"), 120);
+  assert.equal(parseEffortMinutes("2 H"), 120);
+  assert.equal(parseEffortMinutes(undefined), undefined);
+  assert.equal(parseEffortMinutes(""), undefined);
+  assert.equal(parseEffortMinutes("abc"), undefined);
+  assert.equal(parseEffortMinutes("1234567890   "), undefined);
+  assert.equal(parseEffortMinutes(`${"9".repeat(65)}min`), undefined);
+
+  // 2. Arbitrary/writable PATH entries (including D:\Git\cmd, D:\Git\bin, '.', temp, user profile, LocalAppData, and custom dirs) are rejected
+  assert.equal(isSafePathEntry("."), false);
+  assert.equal(isSafePathEntry("relative/bin"), false);
+  assert.equal(isSafePathEntry("D:\\Git\\cmd"), false);
+  assert.equal(isSafePathEntry("D:\\Git\\bin"), false);
+  assert.equal(isSafePathEntry("C:\\CustomWritable"), false);
+  assert.equal(isSafePathEntry("D:\\tools\\bin"), false);
+  assert.equal(isSafePathEntry(os.tmpdir()), false);
+  if (process.env.USERPROFILE) assert.equal(isSafePathEntry(process.env.USERPROFILE), false);
+  if (process.env.LOCALAPPDATA) assert.equal(isSafePathEntry(process.env.LOCALAPPDATA), false);
+  if (process.platform === "win32" && process.env.ProgramFiles) {
+    assert.equal(isSafePathEntry(path.win32.join(process.env.ProgramFiles, "Git", "cmd")), true);
+  }
+
+  const filteredPath = buildSafeSystemPath(
+    [".", "D:\\Git\\cmd", "C:\\CustomWritable", os.tmpdir(), process.env.LOCALAPPDATA ?? "", "C:\\Windows\\System32"].filter(Boolean).join(path.delimiter)
+  );
+  assert.equal(filteredPath.includes("D:\\Git\\cmd"), false);
+  assert.equal(filteredPath.includes("CustomWritable"), false);
+  assert.equal(filteredPath.includes(os.tmpdir()), false);
+  assert.ok(filteredPath.toLowerCase().includes("system32"));
+
+  const fallbackPath = buildSafeSystemPath("");
+  assert.equal(fallbackPath.toLowerCase().includes("d:\\git"), false);
+  assert.equal(fallbackPath.includes(os.tmpdir()), false);
+  assert.ok(fallbackPath.toLowerCase().includes("system32"));
+
+  // 3. Absolute Git executable resolution rejects unsafe-only PATH and fails safely when no trusted Git exists
+  assert.throws(
+    () =>
+      resolveGitExecutable(
+        [".", "D:\\Git\\cmd", "D:\\Git\\bin", "C:\\CustomWritable", os.tmpdir(), process.env.LOCALAPPDATA ?? ""]
+          .filter(Boolean)
+          .join(path.delimiter),
+        ""
+      ),
+    /Unable to locate a trusted absolute git executable/
+  );
+
+  // 3b. Explicit SAFETY_COURT_GIT_EXECUTABLE validation
+  const gitTempDir = makeTempDir("sc-git-exe-");
+  try {
+    const exeName = process.platform === "win32" ? "git.exe" : "git";
+    const validDummyGit = path.join(gitTempDir, exeName);
+    const wrongExe = path.join(gitTempDir, process.platform === "win32" ? "cmd.exe" : "sh");
+    writeFileSync(validDummyGit, "", "utf8");
+    writeFileSync(wrongExe, "", "utf8");
+
+    assert.equal(resolveGitExecutable("", validDummyGit), path.resolve(validDummyGit));
+    assert.throws(() => resolveGitExecutable("", "relative/git.exe"), /must be an absolute path/);
+    assert.throws(() => resolveGitExecutable("", path.join(gitTempDir, "missing", exeName)), /does not exist or is not a regular file/);
+    assert.throws(() => resolveGitExecutable("", gitTempDir), new RegExp(`must point to ${exeName}`));
+    assert.throws(() => resolveGitExecutable("", wrongExe), new RegExp(`must point to ${exeName}`));
+  } finally {
+    rmSync(gitTempDir, { recursive: true, force: true });
+  }
+
+  // 4. Absolute taskkill path construction & malicious SystemRoot handling
+  assert.equal(resolveWindowsTaskkillPath("C:\\Windows"), "C:\\Windows\\System32\\taskkill.exe");
+  assert.throws(() => resolveWindowsTaskkillPath(""), /SystemRoot is not set/);
+  assert.throws(() => resolveWindowsTaskkillPath("relative\\Windows"), /Unsafe SystemRoot/);
+  assert.throws(() => resolveWindowsTaskkillPath("C:\\Windows\\..\\Temp"), /Unsafe SystemRoot/);
+  assert.throws(() => resolveWindowsTaskkillPath("C:\\CustomDir"), /not a valid Windows system directory/);
+  assert.throws(() => resolveWindowsTaskkillPath("D:\\FakeWin"), /not a valid Windows system directory/);
+  if (process.env.LOCALAPPDATA) {
+    assert.throws(() => resolveWindowsTaskkillPath(process.env.LOCALAPPDATA), /not a valid Windows system directory/);
   }
 });
