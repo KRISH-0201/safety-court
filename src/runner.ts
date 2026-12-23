@@ -1,11 +1,11 @@
-﻿import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { loadDotEnvFile, SafetyCourtPipeline } from "./workflow/pipeline.js";
 
 const DURATION_MS = 6 * 60 * 60 * 1000;
 const CYCLE_INTERVAL_MS = 5 * 60 * 1000;
 
-const stateDir = path.resolve("state");
+const stateDir = path.resolve("state/overnight");
 const runsDir = path.resolve("runs");
 const logPath = path.join(runsDir, "overnight-runner.log");
 const runStatePath = path.join(stateDir, "overnight-runner.json");
