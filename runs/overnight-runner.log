@@ -1,0 +1,224 @@
+[2026-12-23T11:56:33.707Z] OVERNIGHT RUN START/RESUME. Deadline: 2026-12-23T17:56:33.703Z
+[2026-12-23T11:56:33.710Z] Mode: LIVE | Tirion: enabled | Mock fallback: disabled
+[2026-12-23T11:56:33.711Z] Starting pipeline cycle: overnight-2026-12-23T11-56-33-711Z
+[2026-12-23T11:56:34.449Z] CYCLE COMPLETE: runId=overnight-2026-12-23T11-56-33-711Z, simulated=true, scouted=4, fixed=3, verified=3, PRs=3, skipped=1, reverted=0, failed=0
+[2026-12-23T11:56:34.449Z] Waiting before next cycle. Remaining window: 360 minutes.
+[2026-12-23T12:00:14.827Z] OVERNIGHT RUN START/RESUME. Deadline: 2026-12-23T18:00:14.826Z
+[2026-12-23T12:00:14.828Z] Mode: LIVE | Tirion: enabled | Mock fallback: disabled
+[2026-12-23T12:00:14.829Z] Starting pipeline cycle: overnight-2026-12-23T12-00-14-829Z
+[2026-12-23T12:00:16.272Z] CYCLE COMPLETE: runId=overnight-2026-12-23T12-00-14-829Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T12:00:16.273Z] Waiting before next cycle. Remaining window: 360 minutes.
+[2026-12-23T12:05:16.279Z] Starting pipeline cycle: overnight-2026-12-23T12-05-16-279Z
+[2026-12-23T12:05:17.143Z] CYCLE COMPLETE: runId=overnight-2026-12-23T12-05-16-279Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T12:05:17.144Z] Waiting before next cycle. Remaining window: 355 minutes.
+[2026-12-23T12:10:17.148Z] Starting pipeline cycle: overnight-2026-12-23T12-10-17-148Z
+[2026-12-23T12:10:18.618Z] CYCLE COMPLETE: runId=overnight-2026-12-23T12-10-17-148Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T12:10:18.618Z] Waiting before next cycle. Remaining window: 350 minutes.
+[2026-12-23T12:15:18.628Z] Starting pipeline cycle: overnight-2026-12-23T12-15-18-628Z
+[2026-12-23T12:15:19.919Z] CYCLE COMPLETE: runId=overnight-2026-12-23T12-15-18-628Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T12:15:19.920Z] Waiting before next cycle. Remaining window: 345 minutes.
+[2026-12-23T12:20:19.923Z] Starting pipeline cycle: overnight-2026-12-23T12-20-19-923Z
+[2026-12-23T12:20:21.869Z] CYCLE COMPLETE: runId=overnight-2026-12-23T12-20-19-923Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T12:20:21.869Z] Waiting before next cycle. Remaining window: 340 minutes.
+[2026-12-23T12:25:21.891Z] Starting pipeline cycle: overnight-2026-12-23T12-25-21-891Z
+[2026-12-23T12:25:22.711Z] CYCLE COMPLETE: runId=overnight-2026-12-23T12-25-21-891Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T12:25:22.711Z] Waiting before next cycle. Remaining window: 335 minutes.
+[2026-12-23T12:30:22.713Z] Starting pipeline cycle: overnight-2026-12-23T12-30-22-713Z
+[2026-12-23T12:30:26.762Z] CYCLE COMPLETE: runId=overnight-2026-12-23T12-30-22-713Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T12:30:26.773Z] Waiting before next cycle. Remaining window: 330 minutes.
+[2026-12-23T12:35:26.788Z] Starting pipeline cycle: overnight-2026-12-23T12-35-26-788Z
+[2026-12-23T12:35:27.518Z] CYCLE COMPLETE: runId=overnight-2026-12-23T12-35-26-788Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T12:35:27.519Z] Waiting before next cycle. Remaining window: 325 minutes.
+[2026-12-23T12:40:27.527Z] Starting pipeline cycle: overnight-2026-12-23T12-40-27-527Z
+[2026-12-23T12:40:29.172Z] CYCLE COMPLETE: runId=overnight-2026-12-23T12-40-27-527Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T12:40:29.173Z] Waiting before next cycle. Remaining window: 320 minutes.
+[2026-12-23T12:45:29.174Z] Starting pipeline cycle: overnight-2026-12-23T12-45-29-174Z
+[2026-12-23T12:45:30.436Z] CYCLE COMPLETE: runId=overnight-2026-12-23T12-45-29-174Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T12:45:30.437Z] Waiting before next cycle. Remaining window: 315 minutes.
+[2026-12-23T12:50:30.444Z] Starting pipeline cycle: overnight-2026-12-23T12-50-30-444Z
+[2026-12-23T12:50:32.418Z] CYCLE COMPLETE: runId=overnight-2026-12-23T12-50-30-444Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T12:50:32.419Z] Waiting before next cycle. Remaining window: 310 minutes.
+[2026-12-23T12:55:32.426Z] Starting pipeline cycle: overnight-2026-12-23T12-55-32-426Z
+[2026-12-23T12:55:33.709Z] CYCLE COMPLETE: runId=overnight-2026-12-23T12-55-32-426Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T12:55:33.710Z] Waiting before next cycle. Remaining window: 305 minutes.
+[2026-12-23T13:00:33.715Z] Starting pipeline cycle: overnight-2026-12-23T13-00-33-714Z
+[2026-12-23T13:00:35.447Z] CYCLE COMPLETE: runId=overnight-2026-12-23T13-00-33-714Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T13:00:35.448Z] Waiting before next cycle. Remaining window: 300 minutes.
+[2026-12-23T13:05:35.453Z] Starting pipeline cycle: overnight-2026-12-23T13-05-35-453Z
+[2026-12-23T13:05:37.158Z] CYCLE COMPLETE: runId=overnight-2026-12-23T13-05-35-453Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T13:05:37.159Z] Waiting before next cycle. Remaining window: 295 minutes.
+[2026-12-23T13:10:37.160Z] Starting pipeline cycle: overnight-2026-12-23T13-10-37-160Z
+[2026-12-23T13:10:39.322Z] CYCLE COMPLETE: runId=overnight-2026-12-23T13-10-37-160Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T13:10:39.322Z] Waiting before next cycle. Remaining window: 290 minutes.
+[2026-12-23T13:15:39.329Z] Starting pipeline cycle: overnight-2026-12-23T13-15-39-329Z
+[2026-12-23T13:15:40.969Z] CYCLE COMPLETE: runId=overnight-2026-12-23T13-15-39-329Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T13:15:40.970Z] Waiting before next cycle. Remaining window: 285 minutes.
+[2026-12-23T13:20:40.983Z] Starting pipeline cycle: overnight-2026-12-23T13-20-40-983Z
+[2026-12-23T13:20:42.573Z] CYCLE COMPLETE: runId=overnight-2026-12-23T13-20-40-983Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T13:20:42.580Z] Waiting before next cycle. Remaining window: 280 minutes.
+[2026-12-23T13:25:42.605Z] Starting pipeline cycle: overnight-2026-12-23T13-25-42-605Z
+[2026-12-23T13:25:43.931Z] CYCLE COMPLETE: runId=overnight-2026-12-23T13-25-42-605Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T13:25:43.931Z] Waiting before next cycle. Remaining window: 275 minutes.
+[2026-12-23T13:30:43.944Z] Starting pipeline cycle: overnight-2026-12-23T13-30-43-943Z
+[2026-12-23T13:30:46.394Z] CYCLE COMPLETE: runId=overnight-2026-12-23T13-30-43-943Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T13:30:46.394Z] Waiting before next cycle. Remaining window: 269 minutes.
+[2026-12-23T13:35:46.398Z] Starting pipeline cycle: overnight-2026-12-23T13-35-46-398Z
+[2026-12-23T13:35:48.391Z] CYCLE COMPLETE: runId=overnight-2026-12-23T13-35-46-398Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T13:35:48.391Z] Waiting before next cycle. Remaining window: 264 minutes.
+[2026-12-23T13:40:48.408Z] Starting pipeline cycle: overnight-2026-12-23T13-40-48-408Z
+[2026-12-23T13:40:49.594Z] CYCLE COMPLETE: runId=overnight-2026-12-23T13-40-48-408Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T13:40:49.594Z] Waiting before next cycle. Remaining window: 259 minutes.
+[2026-12-23T13:45:49.612Z] Starting pipeline cycle: overnight-2026-12-23T13-45-49-612Z
+[2026-12-23T13:45:52.721Z] CYCLE COMPLETE: runId=overnight-2026-12-23T13-45-49-612Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T13:45:52.721Z] Waiting before next cycle. Remaining window: 254 minutes.
+[2026-12-23T13:50:52.727Z] Starting pipeline cycle: overnight-2026-12-23T13-50-52-727Z
+[2026-12-23T13:50:53.901Z] CYCLE COMPLETE: runId=overnight-2026-12-23T13-50-52-727Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T13:50:53.902Z] Waiting before next cycle. Remaining window: 249 minutes.
+[2026-12-23T13:55:53.920Z] Starting pipeline cycle: overnight-2026-12-23T13-55-53-920Z
+[2026-12-23T13:55:55.862Z] CYCLE COMPLETE: runId=overnight-2026-12-23T13-55-53-920Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T13:55:55.863Z] Waiting before next cycle. Remaining window: 244 minutes.
+[2026-12-23T14:00:55.866Z] Starting pipeline cycle: overnight-2026-12-23T14-00-55-866Z
+[2026-12-23T14:00:57.089Z] CYCLE COMPLETE: runId=overnight-2026-12-23T14-00-55-866Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T14:00:57.090Z] Waiting before next cycle. Remaining window: 239 minutes.
+[2026-12-23T14:05:57.097Z] Starting pipeline cycle: overnight-2026-12-23T14-05-57-097Z
+[2026-12-23T14:05:59.009Z] CYCLE COMPLETE: runId=overnight-2026-12-23T14-05-57-097Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T14:05:59.009Z] Waiting before next cycle. Remaining window: 234 minutes.
+[2026-12-23T14:10:59.019Z] Starting pipeline cycle: overnight-2026-12-23T14-10-59-019Z
+[2026-12-23T14:11:00.680Z] CYCLE COMPLETE: runId=overnight-2026-12-23T14-10-59-019Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T14:11:00.681Z] Waiting before next cycle. Remaining window: 229 minutes.
+[2026-12-23T14:16:00.710Z] Starting pipeline cycle: overnight-2026-12-23T14-16-00-710Z
+[2026-12-23T14:16:03.036Z] CYCLE COMPLETE: runId=overnight-2026-12-23T14-16-00-710Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T14:16:03.038Z] Waiting before next cycle. Remaining window: 224 minutes.
+[2026-12-23T14:21:03.051Z] Starting pipeline cycle: overnight-2026-12-23T14-21-03-051Z
+[2026-12-23T14:21:04.453Z] CYCLE COMPLETE: runId=overnight-2026-12-23T14-21-03-051Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T14:21:04.454Z] Waiting before next cycle. Remaining window: 219 minutes.
+[2026-12-23T14:26:04.461Z] Starting pipeline cycle: overnight-2026-12-23T14-26-04-461Z
+[2026-12-23T14:26:07.879Z] CYCLE COMPLETE: runId=overnight-2026-12-23T14-26-04-461Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T14:26:07.882Z] Waiting before next cycle. Remaining window: 214 minutes.
+[2026-12-23T14:31:07.903Z] Starting pipeline cycle: overnight-2026-12-23T14-31-07-902Z
+[2026-12-23T14:31:10.443Z] CYCLE COMPLETE: runId=overnight-2026-12-23T14-31-07-902Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T14:31:10.444Z] Waiting before next cycle. Remaining window: 209 minutes.
+[2026-12-23T14:36:10.445Z] Starting pipeline cycle: overnight-2026-12-23T14-36-10-445Z
+[2026-12-23T14:36:13.539Z] CYCLE COMPLETE: runId=overnight-2026-12-23T14-36-10-445Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T14:36:13.540Z] Waiting before next cycle. Remaining window: 204 minutes.
+[2026-12-23T14:41:13.553Z] Starting pipeline cycle: overnight-2026-12-23T14-41-13-553Z
+[2026-12-23T14:41:15.243Z] CYCLE COMPLETE: runId=overnight-2026-12-23T14-41-13-553Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T14:41:15.244Z] Waiting before next cycle. Remaining window: 199 minutes.
+[2026-12-23T14:46:15.260Z] Starting pipeline cycle: overnight-2026-12-23T14-46-15-260Z
+[2026-12-23T14:46:17.823Z] CYCLE COMPLETE: runId=overnight-2026-12-23T14-46-15-260Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T14:46:17.823Z] Waiting before next cycle. Remaining window: 194 minutes.
+[2026-12-23T14:51:17.838Z] Starting pipeline cycle: overnight-2026-12-23T14-51-17-838Z
+[2026-12-23T14:51:19.422Z] CYCLE COMPLETE: runId=overnight-2026-12-23T14-51-17-838Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T14:51:19.422Z] Waiting before next cycle. Remaining window: 189 minutes.
+[2026-12-23T14:56:19.434Z] Starting pipeline cycle: overnight-2026-12-23T14-56-19-434Z
+[2026-12-23T14:56:21.657Z] CYCLE COMPLETE: runId=overnight-2026-12-23T14-56-19-434Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T14:56:21.657Z] Waiting before next cycle. Remaining window: 184 minutes.
+[2026-12-23T15:01:21.673Z] Starting pipeline cycle: overnight-2026-12-23T15-01-21-673Z
+[2026-12-23T15:01:23.710Z] CYCLE COMPLETE: runId=overnight-2026-12-23T15-01-21-673Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T15:01:23.711Z] Waiting before next cycle. Remaining window: 179 minutes.
+[2026-12-23T15:06:23.728Z] Starting pipeline cycle: overnight-2026-12-23T15-06-23-728Z
+[2026-12-23T15:06:25.864Z] CYCLE COMPLETE: runId=overnight-2026-12-23T15-06-23-728Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T15:06:25.874Z] Waiting before next cycle. Remaining window: 174 minutes.
+[2026-12-23T15:11:25.894Z] Starting pipeline cycle: overnight-2026-12-23T15-11-25-894Z
+[2026-12-23T15:11:27.187Z] CYCLE COMPLETE: runId=overnight-2026-12-23T15-11-25-894Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T15:11:27.188Z] Waiting before next cycle. Remaining window: 169 minutes.
+[2026-12-23T15:16:27.199Z] Starting pipeline cycle: overnight-2026-12-23T15-16-27-199Z
+[2026-12-23T15:16:29.546Z] CYCLE COMPLETE: runId=overnight-2026-12-23T15-16-27-199Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T15:16:29.549Z] Waiting before next cycle. Remaining window: 164 minutes.
+[2026-12-23T15:21:29.557Z] Starting pipeline cycle: overnight-2026-12-23T15-21-29-557Z
+[2026-12-23T15:21:30.422Z] CYCLE COMPLETE: runId=overnight-2026-12-23T15-21-29-557Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T15:21:30.422Z] Waiting before next cycle. Remaining window: 159 minutes.
+[2026-12-23T15:26:30.439Z] Starting pipeline cycle: overnight-2026-12-23T15-26-30-439Z
+[2026-12-23T15:26:32.236Z] CYCLE COMPLETE: runId=overnight-2026-12-23T15-26-30-439Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T15:26:32.236Z] Waiting before next cycle. Remaining window: 154 minutes.
+[2026-12-23T15:31:32.244Z] Starting pipeline cycle: overnight-2026-12-23T15-31-32-244Z
+[2026-12-23T15:31:33.889Z] CYCLE COMPLETE: runId=overnight-2026-12-23T15-31-32-244Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T15:31:33.889Z] Waiting before next cycle. Remaining window: 149 minutes.
+[2026-12-23T15:36:33.899Z] Starting pipeline cycle: overnight-2026-12-23T15-36-33-899Z
+[2026-12-23T15:36:35.335Z] CYCLE COMPLETE: runId=overnight-2026-12-23T15-36-33-899Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T15:36:35.336Z] Waiting before next cycle. Remaining window: 144 minutes.
+[2026-12-23T15:41:35.349Z] Starting pipeline cycle: overnight-2026-12-23T15-41-35-349Z
+[2026-12-23T15:41:36.618Z] CYCLE COMPLETE: runId=overnight-2026-12-23T15-41-35-349Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T15:41:36.619Z] Waiting before next cycle. Remaining window: 139 minutes.
+[2026-12-23T15:46:36.640Z] Starting pipeline cycle: overnight-2026-12-23T15-46-36-640Z
+[2026-12-23T15:46:37.862Z] CYCLE COMPLETE: runId=overnight-2026-12-23T15-46-36-640Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T15:46:37.863Z] Waiting before next cycle. Remaining window: 134 minutes.
+[2026-12-23T15:51:37.866Z] Starting pipeline cycle: overnight-2026-12-23T15-51-37-866Z
+[2026-12-23T15:51:39.011Z] CYCLE COMPLETE: runId=overnight-2026-12-23T15-51-37-866Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T15:51:39.012Z] Waiting before next cycle. Remaining window: 129 minutes.
+[2026-12-23T15:56:39.026Z] Starting pipeline cycle: overnight-2026-12-23T15-56-39-026Z
+[2026-12-23T15:56:40.696Z] CYCLE COMPLETE: runId=overnight-2026-12-23T15-56-39-026Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T15:56:40.696Z] Waiting before next cycle. Remaining window: 124 minutes.
+[2026-12-23T16:01:40.702Z] Starting pipeline cycle: overnight-2026-12-23T16-01-40-702Z
+[2026-12-23T16:01:43.798Z] CYCLE COMPLETE: runId=overnight-2026-12-23T16-01-40-702Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T16:01:43.798Z] Waiting before next cycle. Remaining window: 119 minutes.
+[2026-12-23T16:06:43.812Z] Starting pipeline cycle: overnight-2026-12-23T16-06-43-812Z
+[2026-12-23T16:06:45.526Z] CYCLE COMPLETE: runId=overnight-2026-12-23T16-06-43-812Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T16:06:45.526Z] Waiting before next cycle. Remaining window: 113 minutes.
+[2026-12-23T16:11:45.533Z] Starting pipeline cycle: overnight-2026-12-23T16-11-45-533Z
+[2026-12-23T16:11:48.704Z] CYCLE COMPLETE: runId=overnight-2026-12-23T16-11-45-533Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T16:11:48.720Z] Waiting before next cycle. Remaining window: 108 minutes.
+[2026-12-23T16:16:48.747Z] Starting pipeline cycle: overnight-2026-12-23T16-16-48-747Z
+[2026-12-23T16:16:50.364Z] CYCLE COMPLETE: runId=overnight-2026-12-23T16-16-48-747Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T16:16:50.365Z] Waiting before next cycle. Remaining window: 103 minutes.
+[2026-12-23T16:21:50.376Z] Starting pipeline cycle: overnight-2026-12-23T16-21-50-376Z
+[2026-12-23T16:21:52.591Z] CYCLE COMPLETE: runId=overnight-2026-12-23T16-21-50-376Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T16:21:52.592Z] Waiting before next cycle. Remaining window: 98 minutes.
+[2026-12-23T16:26:52.602Z] Starting pipeline cycle: overnight-2026-12-23T16-26-52-602Z
+[2026-12-23T16:26:54.344Z] CYCLE COMPLETE: runId=overnight-2026-12-23T16-26-52-602Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T16:26:54.344Z] Waiting before next cycle. Remaining window: 93 minutes.
+[2026-12-23T16:31:54.353Z] Starting pipeline cycle: overnight-2026-12-23T16-31-54-353Z
+[2026-12-23T16:31:55.283Z] CYCLE COMPLETE: runId=overnight-2026-12-23T16-31-54-353Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T16:31:55.283Z] Waiting before next cycle. Remaining window: 88 minutes.
+[2026-12-23T16:36:55.293Z] Starting pipeline cycle: overnight-2026-12-23T16-36-55-293Z
+[2026-12-23T16:36:56.489Z] CYCLE COMPLETE: runId=overnight-2026-12-23T16-36-55-293Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T16:36:56.489Z] Waiting before next cycle. Remaining window: 83 minutes.
+[2026-12-23T16:41:56.511Z] Starting pipeline cycle: overnight-2026-12-23T16-41-56-511Z
+[2026-12-23T16:41:57.584Z] CYCLE COMPLETE: runId=overnight-2026-12-23T16-41-56-511Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T16:41:57.584Z] Waiting before next cycle. Remaining window: 78 minutes.
+[2026-12-23T16:46:57.591Z] Starting pipeline cycle: overnight-2026-12-23T16-46-57-590Z
+[2026-12-23T16:46:59.149Z] CYCLE COMPLETE: runId=overnight-2026-12-23T16-46-57-590Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T16:46:59.151Z] Waiting before next cycle. Remaining window: 73 minutes.
+[2026-12-23T16:51:59.155Z] Starting pipeline cycle: overnight-2026-12-23T16-51-59-155Z
+[2026-12-23T16:52:03.498Z] CYCLE COMPLETE: runId=overnight-2026-12-23T16-51-59-155Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T16:52:03.498Z] Waiting before next cycle. Remaining window: 68 minutes.
+[2026-12-23T16:57:03.514Z] Starting pipeline cycle: overnight-2026-12-23T16-57-03-514Z
+[2026-12-23T16:57:05.356Z] CYCLE COMPLETE: runId=overnight-2026-12-23T16-57-03-514Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T16:57:05.356Z] Waiting before next cycle. Remaining window: 63 minutes.
+[2026-12-23T17:02:05.368Z] Starting pipeline cycle: overnight-2026-12-23T17-02-05-368Z
+[2026-12-23T17:02:08.657Z] CYCLE COMPLETE: runId=overnight-2026-12-23T17-02-05-368Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T17:02:08.673Z] Waiting before next cycle. Remaining window: 58 minutes.
+[2026-12-23T17:07:08.744Z] Starting pipeline cycle: overnight-2026-12-23T17-07-08-744Z
+[2026-12-23T17:07:10.335Z] CYCLE COMPLETE: runId=overnight-2026-12-23T17-07-08-744Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T17:07:10.336Z] Waiting before next cycle. Remaining window: 53 minutes.
+[2026-12-23T17:12:10.340Z] Starting pipeline cycle: overnight-2026-12-23T17-12-10-340Z
+[2026-12-23T17:12:13.143Z] CYCLE COMPLETE: runId=overnight-2026-12-23T17-12-10-340Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T17:12:13.146Z] Waiting before next cycle. Remaining window: 48 minutes.
+[2026-12-23T17:17:13.156Z] Starting pipeline cycle: overnight-2026-12-23T17-17-13-156Z
+[2026-12-23T17:17:14.094Z] CYCLE COMPLETE: runId=overnight-2026-12-23T17-17-13-156Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T17:17:14.094Z] Waiting before next cycle. Remaining window: 43 minutes.
+[2026-12-23T17:22:14.101Z] Starting pipeline cycle: overnight-2026-12-23T17-22-14-101Z
+[2026-12-23T17:22:15.854Z] CYCLE COMPLETE: runId=overnight-2026-12-23T17-22-14-101Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T17:22:15.854Z] Waiting before next cycle. Remaining window: 38 minutes.
+[2026-12-23T17:27:15.870Z] Starting pipeline cycle: overnight-2026-12-23T17-27-15-870Z
+[2026-12-23T17:27:17.257Z] CYCLE COMPLETE: runId=overnight-2026-12-23T17-27-15-870Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T17:27:17.257Z] Waiting before next cycle. Remaining window: 33 minutes.
+[2026-12-23T17:32:17.264Z] Starting pipeline cycle: overnight-2026-12-23T17-32-17-264Z
+[2026-12-23T17:32:19.792Z] CYCLE COMPLETE: runId=overnight-2026-12-23T17-32-17-264Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T17:32:19.792Z] Waiting before next cycle. Remaining window: 28 minutes.
+[2026-12-23T17:37:19.806Z] Starting pipeline cycle: overnight-2026-12-23T17-37-19-806Z
+[2026-12-23T17:37:21.042Z] CYCLE COMPLETE: runId=overnight-2026-12-23T17-37-19-806Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T17:37:21.043Z] Waiting before next cycle. Remaining window: 23 minutes.
+[2026-12-23T17:42:21.062Z] Starting pipeline cycle: overnight-2026-12-23T17-42-21-062Z
+[2026-12-23T17:42:23.710Z] CYCLE COMPLETE: runId=overnight-2026-12-23T17-42-21-062Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T17:42:23.712Z] Waiting before next cycle. Remaining window: 18 minutes.
+[2026-12-23T17:47:23.724Z] Starting pipeline cycle: overnight-2026-12-23T17-47-23-724Z
+[2026-12-23T17:47:24.969Z] CYCLE COMPLETE: runId=overnight-2026-12-23T17-47-23-724Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T17:47:24.969Z] Waiting before next cycle. Remaining window: 13 minutes.
+[2026-12-23T17:52:24.980Z] Starting pipeline cycle: overnight-2026-12-23T17-52-24-980Z
+[2026-12-23T17:52:27.869Z] CYCLE COMPLETE: runId=overnight-2026-12-23T17-52-24-980Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T17:52:27.869Z] Waiting before next cycle. Remaining window: 8 minutes.
+[2026-12-23T17:57:27.885Z] Starting pipeline cycle: overnight-2026-12-23T17-57-27-885Z
+[2026-12-23T17:57:29.355Z] CYCLE COMPLETE: runId=overnight-2026-12-23T17-57-27-885Z, simulated=false, scouted=0, fixed=0, verified=0, PRs=0, skipped=0, reverted=0, failed=0
+[2026-12-23T17:57:29.355Z] Waiting before next cycle. Remaining window: 3 minutes.
+[2026-12-23T18:00:14.833Z] SIX-HOUR RUN WINDOW FINISHED.
