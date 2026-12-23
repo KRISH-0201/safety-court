@@ -12,7 +12,8 @@
     "live": "node dist/index.js --live",
     "pretest": "tsc",
     "test": "node --test tests/*.test.ts",
-    "crash-test": "tsc && node --test tests/crash-recovery.test.ts"
+    "crash-test": "tsc && node --test tests/crash-recovery.test.ts",
+    "overnight": "npm run build && node dist/runner.js"
   },
   "dependencies": {
     "@future-agi/omega-core": "^1.9.0",

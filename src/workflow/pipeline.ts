@@ -36,6 +36,7 @@ export interface SafetyCourtConfig {
   readonly worktreesDir?: string;
   readonly stateFilePath?: string;
   readonly workflowRunsPath?: string;
+  readonly omegaToolJournalPath?: string;
   readonly failureMemoryPath?: string;
   readonly omegaHarnessDir?: string;
   readonly runId?: string;
@@ -107,6 +108,7 @@ export function resolvePipelineConfig(overrides: Partial<SafetyCourtConfig> = {}
     worktreesDir: overrides.worktreesDir ?? path.resolve("worktrees"),
     stateFilePath: overrides.stateFilePath,
     workflowRunsPath: overrides.workflowRunsPath,
+    omegaToolJournalPath: overrides.omegaToolJournalPath,
     failureMemoryPath: overrides.failureMemoryPath,
     omegaHarnessDir: overrides.omegaHarnessDir,
     runId: overrides.runId,
@@ -491,7 +493,7 @@ export class SafetyCourtPipeline {
       });
 
       const journalStore = new FileOmegaDurableTaskJournalStore(
-        path.join(stateDir, "omega-tool-journal.jsonl")
+        this.config.omegaToolJournalPath ?? path.join(stateDir, "omega-tool-journal.jsonl")
       );
 
       const app = createOmega({

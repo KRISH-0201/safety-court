@@ -97,7 +97,7 @@ export interface TirionRunOptions {
 const STRIPPED_CLOUD_ENV_VARS = [
   "OPENAI_API_KEY",
   "ANTHROPIC_API_KEY",
-  "GEMINI_API_KEY",
+
   "GOOGLE_API_KEY",
   "OPENROUTER_API_KEY",
   "GROQ_API_KEY",
@@ -143,8 +143,16 @@ source = "none"
 provider_profile = "ollama"
 base_model = "${ollamaModel.replace(/"/g, "")}"
 
+[provider_profiles.google.authentication.primary]
+source = "environment"
+name = "GEMINI_API_KEY"
+
+[model_profiles.gemini_worker]
+provider_profile = "google"
+base_model = "gemini-3.1-flash-lite"
+
 [roles]
-build = "local_qwen"
+build = "gemini_worker"
 utility = "local_qwen"
 plan = "local_qwen"
 ask = "local_qwen"
@@ -160,7 +168,7 @@ export function buildTirionEnv(tirionHomeDir: string): NodeJS.ProcessEnv {
     delete env[key];
   }
   env.TIRION_HOME = tirionHomeDir;
-  env.TIRION_OFFLINE = "1";
+  delete env.TIRION_OFFLINE;
   env.TIRION_DISABLE_TRACE_UPLOADS = "1";
   env.TIRION_DISABLE_TELEMETRY = "1";
   return env;

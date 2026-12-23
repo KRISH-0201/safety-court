@@ -101,7 +101,7 @@ export class CheckpointManager {
     readonly baseBranch: string;
     readonly resume?: boolean;
   }): { readonly state: RunCheckpointState; readonly resumed: boolean } {
-    const existing = params.resume !== false ? this.load() : undefined;
+    const existing = this.load();
     if (existing && !existing.completed) {
       const resumedState: RunCheckpointState = {
         ...existing,
@@ -125,7 +125,7 @@ export class CheckpointManager {
       completed: false,
       interrupted: false,
       scoutCompleted: false,
-      issues: {}
+      issues: existing?.issues ?? {}
     };
     this.state = fresh;
     this.save();
