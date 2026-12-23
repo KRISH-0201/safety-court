@@ -1,0 +1,22 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Local secrets and environment files
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Runtime state, logs, reports, and isolated worktrees
+state/
+reports/
+worktrees/
+.omega/
+
+# OS and editor artifacts
+*.log
+!runs/**/*.log
+*.tmp
+.DS_Store
+Thumbs.db

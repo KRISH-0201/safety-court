@@ -1,0 +1,26 @@
+{
+  "name": "safety-court",
+  "version": "0.1.0",
+  "description": "Safety Court: autonomous, crash-resilient technical debt remediation system built with Omega SDK, SonarQube, Tirion CLI, and local Ollama.",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/index.js",
+    "dry-run": "node dist/index.js --dry-run",
+    "live": "node dist/index.js --live",
+    "pretest": "tsc",
+    "test": "node --test tests/*.test.ts",
+    "crash-test": "tsc && node --test tests/crash-recovery.test.ts"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "^1.9.0",
+    "@future-agi/omega-memory": "^1.9.0",
+    "@future-agi/omega-sdk": "^1.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}
