@@ -56,7 +56,7 @@ export class GitHubIntegration {
 
     if (this.config.mode === "dry-run" || input.issue.simulated) {
       const simNumber = Math.abs(
-        [...input.issue.id].reduce((acc, ch) => (acc * 31 + ch.charCodeAt(0)) | 0, 7)
+        [...input.issue.id].reduce((acc, ch) => Number(BigInt.asIntN(32, BigInt(Math.trunc(acc * 31 + ch.charCodeAt(0))))), 7)
       ) % 9000 + 1000;
 
       return {
